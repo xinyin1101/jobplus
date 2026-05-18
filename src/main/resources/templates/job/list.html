@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>职位列表 - JobPlus</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">JobPlus</a>
+            <ul class="nav-menu">
+                <li><a href="/">首页</a></li>
+                <li><a href="/jobs">职位</a></li>
+                <li><a href="/companies">公司</a></li>
+            </ul>
+            <div class="nav-right" sec:authorize="isAuthenticated()">
+                <span sec:authentication="name"></span>
+                <form th:action="@{/logout}" method="post" style="display: inline;">
+                    <button type="submit" class="btn btn-outline">退出</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>职位列表</h1>
+            <a sec:authorize="hasAnyRole('EMPLOYER', 'ADMIN')"
+               th:href="@{/job/post}"
+               class="btn btn-primary">发布职位</a>
+        </div>
+
+        <!-- 搜索筛选 -->
+        <div class="filter-section">
+            <form th:action="@{/jobs}" method="get" class="filter-form">
+                <input type="text" name="keyword" th:value="${search?.keyword}"
+                       placeholder="搜索职位..." class="form-control">
+                <select name="city" class="form-control">
+                    <option value="">选择城市</option>
+                    <option value="北京" th:selected="${search?.city == '北京'}">北京</option>
+                    <option value="上海" th:selected="${search?.city == '上海'}">上海</option>
+                    <option value="广州" th:selected="${search?.city == '广州'}">广州</option>
+                    <option value="深圳" th:selected="${search?.city == '深圳'}">深圳</option>
+                    <option value="杭州" th:selected="${search?.city == '杭州'}">杭州</option>
+                </select>
+                <select name="experience" class="form-control">
+                    <option value="">工作经验</option>
+                    <option value="应届生" th:selected="${search?.experience == '应届生'}">应届生</option>
+                    <option value="1-3年" th:selected="${search?.experience == '1-3年'}">1-3年</option>
+                    <option value="3-5年" th:selected="${search?.experience == '3-5年'}">3-5年</option>
+                    <option value="5-10年" th:selected="${search?.experience == '5-10年'}">5-10年</option>
+                </select>
+                <button type="submit" class="btn btn-primary">筛选</button>
+            </form>
+        </div>
+
+        <!-- 职位列表 -->
+        <div class="job-list-container">
+            <div th:each="job : ${jobs.content}" class="job-item">
+                <div class="job-main">
+                    <h3>
+                        <a th:href="@{/jobs/{id}(id=${job.id})}" th:text="${job.title}">职位标题</a>
+                    </h3>
+                    <div class="job-company" th:if="${job.company != null}">
+                        <span th:text="${job.company.name}">公司名称</span>
+                        <span class="company-info" th:text="${job.company.industry}">行业</span>
+                    </div>
+                    <div class="job-tags">
+                        <span class="tag" th:text="${job.city}">城市</span>
+                        <span class="tag" th:text="${job.experience}">经验</span>
+                        <span class="tag" th:text="${job.education}">学历</span>
+                        <span class="tag" th:text="${job.workType}">工作类型</span>
+                    </div>
+                </div>
+                <div class="job-side">
+                    <div class="salary" th:text="${job.salaryRange}">薪资</div>
+                    <div class="job-meta">
+                        <span th:text="${#temporals.format(job.createdAt, 'yyyy-MM-dd')}">发布时间</span>
+                    </div>
+                    <a th:href="@{/jobs/{id}(id=${job.id})}" class="btn btn-outline">查看详情</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 分页 -->
+        <div class="pagination" th:if="${jobs.totalPages > 1}">
+            <a th:if="${jobs.hasPrevious()}"
+               th:href="@{/jobs(page=${jobs.number - 1},keyword=${search?.keyword},city=${search?.city})}"
+               class="btn btn-outline">上一页</a>
+            <span th:text="'第 ' + ${jobs.number + 1} + ' / ' + ${jobs.totalPages} + ' 页'"></span>
+            <a th:if="${jobs.hasNext()}"
+               th:href="@{/jobs(page=${jobs.number + 1},keyword=${search?.keyword},city=${search?.city})}"
+               class="btn btn-outline">下一页</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 JobPlus. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

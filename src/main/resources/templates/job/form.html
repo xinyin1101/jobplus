@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>发布职位 - JobPlus</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/form.css}">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">JobPlus</a>
+            <ul class="nav-menu">
+                <li><a href="/">首页</a></li>
+                <li><a href="/jobs">职位</a></li>
+                <li><a href="/companies">公司</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="form-container">
+            <h1 th:text="${job.id != null} ? '编辑职位' : '发布职位'">发布职位</h1>
+
+            <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+            <form th:action="${job.id != null} ? @{/job/edit/{id}(id=${job.id})} : @{/job/post}"
+                  method="post" class="job-form">
+
+                <div class="form-group">
+                    <label for="title">职位名称 *</label>
+                    <input type="text" id="title" name="title" th:value="${job.title}" required
+                           class="form-control" placeholder="如：Java开发工程师">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="companyId">所属公司 *</label>
+                        <select id="companyId" name="companyId" required class="form-control">
+                            <option value="">请选择公司</option>
+                            <option value="1">阿里巴巴</option>
+                            <option value="2">腾讯科技</option>
+                            <option value="3">字节跳动</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">职位分类</label>
+                        <select id="category" name="category" class="form-control">
+                            <option value="">请选择</option>
+                            <option value="技术开发" th:selected="${job.category == '技术开发'}">技术开发</option>
+                            <option value="产品" th:selected="${job.category == '产品'}">产品</option>
+                            <option value="设计" th:selected="${job.category == '设计'}">设计</option>
+                            <option value="运营" th:selected="${job.category == '运营'}">运营</option>
+                            <option value="市场" th:selected="${job.category == '市场'}">市场</option>
+                            <option value="销售" th:selected="${job.category == '销售'}">销售</option>
+                            <option value="人事" th:selected="${job.category == '人事'}">人事</option>
+                            <option value="财务" th:selected="${job.category == '财务'}">财务</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city">工作城市 *</label>
+                        <select id="city" name="city" required class="form-control">
+                            <option value="">请选择</option>
+                            <option value="北京" th:selected="${job.city == '北京'}">北京</option>
+                            <option value="上海" th:selected="${job.city == '上海'}">上海</option>
+                            <option value="广州" th:selected="${job.city == '广州'}">广州</option>
+                            <option value="深圳" th:selected="${job.city == '深圳'}">深圳</option>
+                            <option value="杭州" th:selected="${job.city == '杭州'}">杭州</option>
+                            <option value="成都" th:selected="${job.city == '成都'}">成都</option>
+                            <option value="武汉" th:selected="${job.city == '武汉'}">武汉</option>
+                            <option value="西安" th:selected="${job.city == '西安'}">西安</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="workType">工作类型</label>
+                        <select id="workType" name="workType" class="form-control">
+                            <option value="全职" th:selected="${job.workType == '全职'}">全职</option>
+                            <option value="兼职" th:selected="${job.workType == '兼职'}">兼职</option>
+                            <option value="实习" th:selected="${job.workType == '实习'}">实习</option>
+                            <option value="远程" th:selected="${job.workType == '远程'}">远程</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="experience">工作经验</label>
+                        <select id="experience" name="experience" class="form-control">
+                            <option value="">不限</option>
+                            <option value="应届生" th:selected="${job.experience == '应届生'}">应届生</option>
+                            <option value="1年以内" th:selected="${job.experience == '1年以内'}">1年以内</option>
+                            <option value="1-3年" th:selected="${job.experience == '1-3年'}">1-3年</option>
+                            <option value="3-5年" th:selected="${job.experience == '3-5年'}">3-5年</option>
+                            <option value="5-10年" th:selected="${job.experience == '5-10年'}">5-10年</option>
+                            <option value="10年以上" th:selected="${job.experience == '10年以上'}">10年以上</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="education">学历要求</label>
+                        <select id="education" name="education" class="form-control">
+                            <option value="">不限</option>
+                            <option value="大专" th:selected="${job.education == '大专'}">大专</option>
+                            <option value="本科" th:selected="${job.education == '本科'}">本科</option>
+                            <option value="硕士" th:selected="${job.education == '硕士'}">硕士</option>
+                            <option value="博士" th:selected="${job.education == '博士'}">博士</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="minSalary">最低薪资</label>
+                        <input type="number" id="minSalary" name="minSalary" th:value="${job.minSalary}"
+                               class="form-control" placeholder="如：10000">
+                    </div>
+                    <div class="form-group">
+                        <label for="maxSalary">最高薪资</label>
+                        <input type="number" id="maxSalary" name="maxSalary" th:value="${job.maxSalary}"
+                               class="form-control" placeholder="如：20000">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="salaryRange">薪资范围显示</label>
+                    <input type="text" id="salaryRange" name="salaryRange" th:value="${job.salaryRange}"
+                           class="form-control" placeholder="如：10K-20K">
+                </div>
+
+                <div class="form-group">
+                    <label for="address">详细地址</label>
+                    <input type="text" id="address" name="address" th:value="${job.address}"
+                           class="form-control" placeholder="公司详细地址">
+                </div>
+
+                <div class="form-group">
+                    <label for="description">职位描述 *</label>
+                    <textarea id="description" name="description" rows="6" required
+                              class="form-control" placeholder="详细描述职位职责、工作内容等"
+                              th:text="${job.description}"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="requirements">职位要求</label>
+                    <textarea id="requirements" name="requirements" rows="6"
+                              class="form-control" placeholder="列出对候选人的要求，如技能、经验等"
+                              th:text="${job.requirements}"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="deadline">截止日期</label>
+                    <input type="date" id="deadline" name="deadline" th:value="${job.deadline}"
+                           class="form-control">
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-large">保存</button>
+                    <a th:href="@{/jobs}" class="btn btn-outline">取消</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 JobPlus. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

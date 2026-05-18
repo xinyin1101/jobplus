@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理后台 - JobPlus</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body class="admin-page">
+    <!-- 侧边栏 -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>JobPlus</h2>
+            <p>管理后台</p>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li class="active">
+                    <a th:href="@{/admin}">
+                        <span class="icon">&#8962;</span>
+                        控制台
+                    </a>
+                </li>
+                <li>
+                    <a th:href="@{/admin/users}">
+                        <span class="icon">&#128100;</span>
+                        用户管理
+                    </a>
+                </li>
+                <li>
+                    <a th:href="@{/admin/jobs}">
+                        <span class="icon">&#128188;</span>
+                        职位管理
+                    </a>
+                </li>
+                <li>
+                    <a th:href="@{/admin/companies}">
+                        <span class="icon">&#127970;</span>
+                        公司管理
+                    </a>
+                </li>
+                <li>
+                    <a th:href="@{/admin/resumes}">
+                        <span class="icon">&#128196;</span>
+                        简历管理
+                    </a>
+                </li>
+                <li>
+                    <a th:href="@{/admin/applications}">
+                        <span class="icon">&#128203;</span>
+                        申请管理
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <!-- 顶部导航 -->
+        <header class="top-nav">
+            <div class="breadcrumb">
+                <span>首页</span> / <span>控制台</span>
+            </div>
+            <div class="user-info">
+                <span sec:authentication="name"></span>
+                <form th:action="@{/logout}" method="post" style="display: inline;">
+                    <button type="submit" class="btn btn-outline btn-small">退出</button>
+                </form>
+            </div>
+        </header>
+
+        <!-- 内容区域 -->
+        <div class="content">
+            <h1>控制台</h1>
+
+            <!-- 统计卡片 -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon users">&#128100;</div>
+                    <div class="stat-info">
+                        <h3>总用户数</h3>
+                        <p class="stat-number">--</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon jobs">&#128188;</div>
+                    <div class="stat-info">
+                        <h3>职位总数</h3>
+                        <p class="stat-number">--</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon companies">&#127970;</div>
+                    <div class="stat-info">
+                        <h3>公司总数</h3>
+                        <p class="stat-number">--</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon applications">&#128203;</div>
+                    <div class="stat-info">
+                        <h3>申请总数</h3>
+                        <p class="stat-number">--</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 快捷操作 -->
+            <div class="quick-actions">
+                <h2>快捷操作</h2>
+                <div class="action-buttons">
+                    <a th:href="@{/admin/users}" class="action-card">
+                        <span class="icon">&#128100;</span>
+                        <span>用户管理</span>
+                    </a>
+                    <a th:href="@{/admin/jobs}" class="action-card">
+                        <span class="icon">&#128188;</span>
+                        <span>职位管理</span>
+                    </a>
+                    <a th:href="@{/admin/companies}" class="action-card">
+                        <span class="icon">&#127970;</span>
+                        <span>公司管理</span>
+                    </a>
+                    <a th:href="@{/}" class="action-card" target="_blank">
+                        <span class="icon">&#127760;</span>
+                        <span>访问前台</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 系统信息 -->
+            <div class="system-info">
+                <h2>系统信息</h2>
+                <div class="info-card">
+                    <table class="info-table">
+                        <tr>
+                            <td>系统名称</td>
+                            <td>JobPlus 求职招聘管理系统</td>
+                        </tr>
+                        <tr>
+                            <td>系统版本</td>
+                            <td>v1.0.0</td>
+                        </tr>
+                        <tr>
+                            <td>Spring Boot 版本</td>
+                            <td>2.7.18</td>
+                        </tr>
+                        <tr>
+                            <td>数据库</td>
+                            <td>H2 (开发环境)</td>
+                        </tr>
+                        <tr>
+                            <td>当前时间</td>
+                            <td th:text="${#dates.format(#dates.createNow(), 'yyyy-MM-dd HH:mm:ss')}">--</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script th:src="@{/js/admin.js}"></script>
+</body>
+</html>

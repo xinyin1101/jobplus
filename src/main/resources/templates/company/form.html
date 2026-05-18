@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公司信息 - JobPlus</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/form.css}">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">JobPlus</a>
+            <ul class="nav-menu">
+                <li><a href="/">首页</a></li>
+                <li><a href="/jobs">职位</a></li>
+                <li><a href="/companies">公司</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="form-container">
+            <h1 th:text="${company.id != null} ? '编辑公司' : '创建公司'">创建公司</h1>
+
+            <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+            <form th:action="${company.id != null} ? @{/company/edit/{id}(id=${company.id})} : @{/company/create}"
+                  method="post" class="company-form">
+
+                <div class="form-group">
+                    <label for="name">公司名称 *</label>
+                    <input type="text" id="name" name="name" th:value="${company.name}" required
+                           class="form-control" placeholder="公司名称">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="industry">所属行业</label>
+                        <select id="industry" name="industry" class="form-control">
+                            <option value="">请选择</option>
+                            <option value="互联网/IT" th:selected="${company.industry == '互联网/IT'}">互联网/IT</option>
+                            <option value="互联网/电商" th:selected="${company.industry == '互联网/电商'}">互联网/电商</option>
+                            <option value="互联网/游戏" th:selected="${company.industry == '互联网/游戏'}">互联网/游戏</option>
+                            <option value="互联网/媒体" th:selected="${company.industry == '互联网/媒体'}">互联网/媒体</option>
+                            <option value="金融/银行" th:selected="${company.industry == '金融/银行'}">金融/银行</option>
+                            <option value="金融/保险" th:selected="${company.industry == '金融/保险'}">金融/保险</option>
+                            <option value="房地产/建筑" th:selected="${company.industry == '房地产/建筑'}">房地产/建筑</option>
+                            <option value="教育/培训" th:selected="${company.industry == '教育/培训'}">教育/培训</option>
+                            <option value="医疗/健康" th:selected="${company.industry == '医疗/健康'}">医疗/健康</option>
+                            <option value="制造业" th:selected="${company.industry == '制造业'}">制造业</option>
+                            <option value="消费品" th:selected="${company.industry == '消费品'}">消费品</option>
+                            <option value="服务业" th:selected="${company.industry == '服务业'}">服务业</option>
+                            <option value="其他" th:selected="${company.industry == '其他'}">其他</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="scale">公司规模</label>
+                        <select id="scale" name="scale" class="form-control">
+                            <option value="">请选择</option>
+                            <option value="少于15人" th:selected="${company.scale == '少于15人'}">少于15人</option>
+                            <option value="15-50人" th:selected="${company.scale == '15-50人'}">15-50人</option>
+                            <option value="50-150人" th:selected="${company.scale == '50-150人'}">50-150人</option>
+                            <option value="150-500人" th:selected="${company.scale == '150-500人'}">150-500人</option>
+                            <option value="500-1000人" th:selected="${company.scale == '500-1000人'}">500-1000人</option>
+                            <option value="1000-5000人" th:selected="${company.scale == '1000-5000人'}">1000-5000人</option>
+                            <option value="5000-10000人" th:selected="${company.scale == '5000-10000人'}">5000-10000人</option>
+                            <option value="10000人以上" th:selected="${company.scale == '10000人以上'}">10000人以上</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city">所在城市 *</label>
+                        <input type="text" id="city" name="city" th:value="${company.city}" required
+                               class="form-control" placeholder="如：北京">
+                    </div>
+                    <div class="form-group">
+                        <label for="website">公司官网</label>
+                        <input type="url" id="website" name="website" th:value="${company.website}"
+                               class="form-control" placeholder="https://www.example.com">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">详细地址</label>
+                    <input type="text" id="address" name="address" th:value="${company.address}"
+                           class="form-control" placeholder="公司详细地址">
+                </div>
+
+                <div class="form-group">
+                    <label for="description">公司介绍</label>
+                    <textarea id="description" name="description" rows="6"
+                              class="form-control" placeholder="介绍公司的业务、文化、发展历程等"
+                              th:text="${company.description}"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="logo">公司Logo</label>
+                    <input type="text" id="logo" name="logo" th:value="${company.logo}"
+                           class="form-control" placeholder="Logo图片URL">
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-large">保存</button>
+                    <a th:href="@{/companies}" class="btn btn-outline">取消</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 JobPlus. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
